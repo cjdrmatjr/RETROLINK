@@ -1,0 +1,32 @@
+{
+  "reported_on": "2026-12-14",
+  "source": "프로젝트 수행자가 제공한 실제 장비 테스트 결과",
+  "results": [
+    {
+      "environment": "Windows 98 / 유선 LAN",
+      "status": "유선 연결 가능 확인",
+      "scope": "기능별 전체 검증 완료를 뜻하지 않음"
+    },
+    {
+      "environment": "Windows 98 / Wi-Fi",
+      "status": "미실시",
+      "reason": "Windows 98용 Wi-Fi 드라이버 확보 어려움"
+    },
+    {
+      "environment": "Windows XP / Internet Explorer 6",
+      "status": "웹 접속 테스트 실시"
+    },
+    {
+      "environment": "Windows XP / 기본 Telnet",
+      "status": "접속 방법 안내 단계, 성공 결과 미확인"
+    },
+    {
+      "environment": "Windows 98 / IE5 / 순수 DOS Telnet",
+      "status": "추가 검증 예정"
+    }
+  ],
+  "next_steps": [
+    "Windows 98용 Wi-Fi 칩셋과 드라이버 확보",
+    "IE5와 DOS Telnet의 네트워크, 한글 입출력 및 공통 서비스 검증"
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RETRO LINK — 서로 다른 시대를 하나의 서버로</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="/" aria-label="레트로 링크 홈"><span class="brand-icon">R<span>↗</span></span><span>RETRO<span class="brand-light">LINK</span><small>NETWORK EXPERIENCE LAB</small></span></a>
+  <div class="header-right"><span class="pill"><i id="health-dot"></i><span id="health-label">서버 확인 중</span></span><span class="edition">TERM PROJECT / 2026</span></div>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow"><span>01</span> CONNECT ACROSS TIME</p><h1>서로 다른 시대를,<br>하나의 서버로<span class="cursor">_</span></h1><p class="intro-text">오래된 노트북과 지금의 브라우저가 만나는 곳.<br>대화를 나누고, 메시지가 전달되는 순간을 관찰하세요.</p></div>
+    <div class="intro-note"><span class="coordinate">37° NETWORK / LOCAL LAN</span><div class="terminal-mini"><span>CONNECTING GENERATIONS</span><b>1995 <em>↔</em> 2026</b><span>IE5 · DOS TELNET · MODERN WEB</span></div><p>같은 대화방, 같은 게시판.<br>접속하는 방법만 다릅니다.</p></div>
+  </section>
+  <div class="workspace">
+    <section class="service-panel" aria-label="PC통신 서비스">
+      <div class="window-bar"><span><i></i><i></i><i></i></span><b>RETRO LINK / PC통신</b><span id="connection-state">OFFLINE</span></div>
+      <div class="terminal-screen">
+        <div class="terminal-top"><span>레트로 링크에 오신 것을 환영합니다.</span><span id="terminal-clock">--:--:--</span></div>
+        <div id="login-view">
+          <div class="ascii-mark" aria-hidden="true">╔═╗ ╔═╗ ═╦═ ╔═╗ ╔═╗<br>╠╦╝ ╠═  ║  ╠╦╝ ║ ║<br>╩╚═ ╚═╝ ╩  ╩╚═ ╚═╝</div>
+          <h2>어서 오세요.</h2><p class="terminal-copy">닉네임을 정하고 접속해 보세요.<br>IE5와 DOS에서 접속한 친구도 여기에서 만날 수 있습니다.</p>
+          <form id="login-form"><label for="nickname">닉네임 <span>최대 16자 / UTF-8 48바이트</span></label><div class="input-row"><span class="prompt">&gt;</span><input id="nickname" name="nick" maxlength="16" autocomplete="nickname" placeholder="나의 닉네임" required><button type="submit">접속하기 ↵</button></div></form>
+          <div class="number-menu"><span><b>1</b> 공용 대화방</span><span><b>2</b> 접속자 목록</span><span><b>3</b> 게시판</span></div>
+          <p class="terminal-hint">구형 브라우저라면 <a href="/legacy">IE5 호환 화면 →</a> &nbsp; | &nbsp; <button id="open-modem" class="text-button">모뎀 연결 체험 ♪</button></p>
+        </div>
+        <div id="connected-view" hidden>
+          <div class="session-line"><span><i class="online-led"></i><b id="my-nick"></b> 님 접속 중</span><button id="disconnect" class="text-button">0 접속 종료</button></div>
+          <nav class="terminal-nav" aria-label="번호 선택 메뉴"><button data-view="chat" class="active">1 대화방</button><button data-view="users">2 접속자 <span id="user-count">0</span></button><button data-view="board">3 게시판</button></nav>
+          <section id="view-chat" class="view"><div class="section-caption"><span>공용 대화방 / LOBBY</span><span>모든 단말과 함께</span></div><div id="messages" class="messages" role="log" aria-live="polite"><p class="empty-state">첫 인사를 건네 보세요.</p></div><form id="chat-form"><label class="sr-only" for="chat-text">메시지</label><div class="input-row"><span class="prompt">&gt;</span><input id="chat-text" maxlength="300" placeholder="메시지를 입력하세요. (최대 900바이트)" autocomplete="off" required><button>전송 ↵</button></div></form></section>
+          <section id="view-users" class="view" hidden><div class="section-caption"><span>접속자 목록 / ONLINE USERS</span><button class="text-button" id="refresh-users">새로고침 ↻</button></div><div id="users" class="user-list"></div></section>
+          <section id="view-board" class="view" hidden><div class="section-caption"><span>자유 게시판 / BULLETIN BOARD</span><button id="write-post" class="text-button">+ 글쓰기</button></div><div id="posts" class="post-list"></div><article id="post-detail" hidden></article><form id="post-form" hidden><label for="post-title">제목 <span>최대 180바이트</span></label><input id="post-title" maxlength="60" required><label for="post-body">본문 <span>한 문단 / 최대 1,800바이트</span></label><textarea id="post-body" rows="5" maxlength="600" required></textarea><div class="post-actions"><button type="button" id="cancel-post" class="text-button">취소</button><button>게시글 저장 ↵</button></div></form></section>
+        </div>
+        <p id="service-status" class="service-status" role="status">READY. 연결을 기다리고 있습니다.</p>
+      </div>
+      <div class="terminal-footer"><span>● TCP SERVICE</span><span>UTF-8 / 문자 기반 통신</span><a href="/legacy">IE5 화면 ↗</a></div>
+    </section>
+    <aside class="observer" aria-label="실제 통신 관찰">
+      <div class="observer-heading"><div><p class="eyebrow">LIVE OBSERVATORY</p><h2>메시지는 어떻게 도착할까?</h2></div><span class="live-badge" id="observe-state">연결 중</span></div>
+      <p class="observer-description">C 서버에서 기록한 연결과 송수신 이벤트입니다.<br>대화를 보내면 아래 경로의 움직임을 확인할 수 있습니다.</p>
+      <div class="network-map" id="network-map"><div class="map-clients"><div class="node" data-source="telnet"><span class="node-icon">▤</span><b>DOS</b><small>Telnet / TCP</small></div><div class="node" data-source="ie5"><span class="node-icon">▣</span><b>IE5</b><small>HTTP / 폼</small></div><div class="node" data-source="web"><span class="node-icon">⌘</span><b>지금의 웹</b><small>WebSocket</small></div></div><div class="map-lines"><span>TCP →</span><span>HTTP →</span><span>WebSocket →</span></div><div class="server-node" id="server-node"><span>⇄</span><b>C SERVER</b><small>select() / 공통 서비스</small></div></div>
+      <div class="metrics"><div><b id="event-total">0</b><span>관찰한 이벤트</span></div><div><b id="byte-total">0 B</b><span>서버 수신·송신 합계</span></div></div>
+      <div class="event-heading"><span>EVENT LOG <small>최근 100건</small></span><button id="pause-events" class="text-button">일시정지 Ⅱ</button></div>
+      <div id="event-log" class="event-log" role="log" aria-label="실시간 서버 이벤트"><p class="waiting-events">실제 통신 이벤트를 기다립니다.</p></div>
+      <p class="observer-footnote">모든 접속을 C 서버에서 직접 처리합니다.<br>바이트 수는 recv()·send() 반환값이며 TCP 패킷 수·재전송·상대 수신 완료를 의미하지 않습니다.<br>IE5는 HTTP 쿠키 세션으로 사용자를 유지합니다.</p>
+    </aside>
+  </div>
+  <section class="access-guide"><div><span class="step">A</span><h3>오래된 웹으로</h3><p>Windows 98의 Wi-Fi에서 <a href="/legacy">/legacy</a> 접속<br>폼 전송과 4초 새로고침으로 대화합니다.</p></div><div><span class="step">B</span><h3>DOS 터미널로</h3><p>Telnet으로 서버의 2323번 포트에 접속<br>번호 메뉴와 문자 명령을 사용합니다.</p></div><div><span class="step">C</span><h3>지금의 브라우저로</h3><p>같은 로컬 네트워크에서 이 화면에 접속<br>실시간 대화와 통신 관찰을 함께 경험합니다.</p></div></section>
+</main><footer class="page-footer"><span>RETRO LINK © 2026</span><span>과거의 화면으로, 네트워크의 원리를 배우다.</span><span>LOCAL NETWORK PROJECT</span></footer>
+<dialog id="modem-dialog" aria-labelledby="modem-title"><p class="eyebrow">EXPERIENCE / SIMULATION</p><h2 id="modem-title">모뎀 연결 체험</h2><p>전화 걸기와 연결음을 짧게 연출합니다.<br>실제 전화 회선·모뎀 협상·TCP 이벤트와는 별개입니다.</p><pre id="modem-output">ATZ
+OK
+READY TO DIAL</pre><div class="modem-actions"><button id="start-modem">연결음 듣기 ▶</button><button id="close-modem" class="text-button">닫기</button></div><small>브라우저에서 합성한 체험용 소리입니다.</small></dialog>
+</body></html>

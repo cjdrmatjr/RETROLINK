@@ -1,0 +1,16 @@
+/server
+/retro
+/build/
+/.venv/
+__pycache__/
+*.py[cod]
+*.o
+*.obj
+*.exe
+/board.tsv
+/.DS_Store
+**/.DS_Store
+Thumbs.db
+~$*
+*발표대본*
+*발표_대본*
